@@ -7,18 +7,18 @@ for wiring, and the Cortex-M4 user guide for core features (NVIC, SysTick).
 
 | File | Use it for | Source |
 |---|---|---|
-| `chip/nRF52833_PS_v1.7.pdf` | Datasheet and register manual for the chip | [Nordic](https://www.nordicsemi.com/Products/nRF52833/Downloads) |
-| `chip/nRF52833_Rev_1_Errata_v1.6.pdf` | Chip bugs and workarounds, **revision 1 (this board)** | same |
-| `chip/nRF52833_Rev_2_Errata_v1.4.pdf` | The same for revision 2 | same |
-| `chip/nrf52833.svd` | Every register and bitfield, machine-readable; debuggers can load it | [Nordic nrfx 3.12.0](https://github.com/NordicSemiconductor/nrfx/blob/v3.12.0/mdk/nrf52833.svd) |
-| `arm/cortex-m4-generic-user-guide.pdf` | Instructions, interrupts, SysTick, faults, FPU | [Arm](https://documentation-service.arm.com/static/5f2ac4ab60a93e65927bbdbf) |
-| `arm/cortex-m4-technical-reference-manual.pdf` | Core details, instruction timing (r0p1) | [Santa Clara University copy](https://www.cse.scu.edu/~dlewis/book3/docs/Cortex-M4%20Proc%20Tech%20Ref%20Manual.pdf) |
-| `arm/armv7-m-architecture-reference-manual.pdf` | The full architecture, when the guide isn't enough | [Arm](https://documentation-service.arm.com/static/606dc36485368c4c2b1bf62f) |
-| `board/schematic-v2.21.pdf` | How everything is wired | [micro:bit](https://github.com/microbit-foundation/microbit-v2-hardware) |
-| `board/bill-of-materials-v2.21.csv` | Exact part numbers | same |
-| `board/component-placement-v2.pdf` | Where parts sit on the board | [micro:bit](https://tech.microbit.org/hardware/schematic/) |
-| `parts/lsm303agr-motion-sensor.pdf` | Accelerometer and magnetometer registers | [ST](https://www.st.com/resource/en/datasheet/lsm303agr.pdf) |
-| `parts/ncp114-voltage-regulator.pdf` | 3.3 V supply limits | [onsemi](https://www.onsemi.com/pdf/datasheet/ncp114-d.pdf) |
+| [`chip/nRF52833_PS_v1.7.pdf`](chip/nRF52833_PS_v1.7.pdf) | Datasheet and register manual for the chip | [Nordic](https://www.nordicsemi.com/Products/nRF52833/Downloads) |
+| [`chip/nRF52833_Rev_1_Errata_v1.6.pdf`](chip/nRF52833_Rev_1_Errata_v1.6.pdf) | Chip bugs and workarounds, **revision 1 (this board)** | same |
+| [`chip/nRF52833_Rev_2_Errata_v1.4.pdf`](chip/nRF52833_Rev_2_Errata_v1.4.pdf) | The same for revision 2 | same |
+| [`chip/nrf52833.svd`](chip/nrf52833.svd) | Every register and bitfield, machine-readable; debuggers can load it | [Nordic nrfx 3.12.0](https://github.com/NordicSemiconductor/nrfx/blob/v3.12.0/mdk/nrf52833.svd) |
+| [`arm/cortex-m4-generic-user-guide.pdf`](arm/cortex-m4-generic-user-guide.pdf) | Instructions, interrupts, SysTick, faults, FPU | [Arm](https://documentation-service.arm.com/static/5f2ac4ab60a93e65927bbdbf) |
+| [`arm/cortex-m4-technical-reference-manual.pdf`](arm/cortex-m4-technical-reference-manual.pdf) | Core details, instruction timing (r0p1) | [Santa Clara University copy](https://www.cse.scu.edu/~dlewis/book3/docs/Cortex-M4%20Proc%20Tech%20Ref%20Manual.pdf) |
+| [`arm/armv7-m-architecture-reference-manual.pdf`](arm/armv7-m-architecture-reference-manual.pdf) | The full architecture, when the guide isn't enough | [Arm](https://documentation-service.arm.com/static/606dc36485368c4c2b1bf62f) |
+| [`board/schematic-v2.21.pdf`](board/schematic-v2.21.pdf) | How everything is wired | [micro:bit](https://github.com/microbit-foundation/microbit-v2-hardware) |
+| [`board/bill-of-materials-v2.21.csv`](board/bill-of-materials-v2.21.csv) | Exact part numbers | same |
+| [`board/component-placement-v2.pdf`](board/component-placement-v2.pdf) | Where parts sit on the board | [micro:bit](https://tech.microbit.org/hardware/schematic/) |
+| [`parts/lsm303agr-motion-sensor.pdf`](parts/lsm303agr-motion-sensor.pdf) | Accelerometer and magnetometer registers | [ST](https://www.st.com/resource/en/datasheet/lsm303agr.pdf) |
+| [`parts/ncp114-voltage-regulator.pdf`](parts/ncp114-voltage-regulator.pdf) | 3.3 V supply limits | [onsemi](https://www.onsemi.com/pdf/datasheet/ncp114-d.pdf) |
 
 To check a board's chip revision, run
 `probe-rs read --chip nRF52833_xxAA b32 0x10000104 1`: `41414130` (`AAA0`) is
