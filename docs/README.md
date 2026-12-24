@@ -3,21 +3,13 @@
 Start with the nRF52833 Product Specification for peripherals, the schematic
 for wiring, and the Cortex-M4 user guide for core features (NVIC, SysTick).
 
-## Get these by hand
-
-Nordic blocks scripted downloads. Open these in a browser and save to `chip/`:
-
-- **nRF52833 Product Specification** (the chip's datasheet and register manual):
-  [PDF v1.7](https://docs-be.nordicsemi.com/bundle/ps_nrf52833/attach/nRF52833_PS_v1.7.pdf?_LANG=enus),
-  or via the [downloads page](https://www.nordicsemi.com/Products/nRF52833/Downloads)
-- **nRF52833 errata**, silicon bugs and workarounds, by chip revision:
-  [Rev 2](https://docs.nordicsemi.com/r/bundle/errata_nrf52833_rev2/page/err/nrf52833/rev2/latest/err_833_changelog.html),
-  [Rev 1](https://docs.nordicsemi.com/r/bundle/errata_nrf52833_rev1/page/err/nrf52833/rev1/latest/err_833_changelog.html)
-
-## Here
+## Files
 
 | File | Use it for | Source |
 |---|---|---|
+| `chip/nRF52833_PS_v1.7.pdf` | Datasheet and register manual for the chip | [Nordic](https://www.nordicsemi.com/Products/nRF52833/Downloads) |
+| `chip/nRF52833_Rev_1_Errata_v1.6.pdf` | Chip bugs and workarounds, **revision 1 (this board)** | same |
+| `chip/nRF52833_Rev_2_Errata_v1.4.pdf` | The same for revision 2 | same |
 | `chip/nrf52833.svd` | Every register and bitfield, machine-readable; debuggers can load it | [Nordic nrfx 3.12.0](https://github.com/NordicSemiconductor/nrfx/blob/v3.12.0/mdk/nrf52833.svd) |
 | `arm/cortex-m4-generic-user-guide.pdf` | Instructions, interrupts, SysTick, faults, FPU | [Arm](https://documentation-service.arm.com/static/5f2ac4ab60a93e65927bbdbf) |
 | `arm/cortex-m4-technical-reference-manual.pdf` | Core details, instruction timing (r0p1) | [Santa Clara University copy](https://www.cse.scu.edu/~dlewis/book3/docs/Cortex-M4%20Proc%20Tech%20Ref%20Manual.pdf) |
@@ -27,6 +19,10 @@ Nordic blocks scripted downloads. Open these in a browser and save to `chip/`:
 | `board/component-placement-v2.pdf` | Where parts sit on the board | [micro:bit](https://tech.microbit.org/hardware/schematic/) |
 | `parts/lsm303agr-motion-sensor.pdf` | Accelerometer and magnetometer registers | [ST](https://www.st.com/resource/en/datasheet/lsm303agr.pdf) |
 | `parts/ncp114-voltage-regulator.pdf` | 3.3 V supply limits | [onsemi](https://www.onsemi.com/pdf/datasheet/ncp114-d.pdf) |
+
+To check a board's chip revision, run
+`probe-rs read --chip nRF52833_xxAA b32 0x10000104 1`: `41414130` (`AAA0`) is
+revision 1, `41414230` (`AAB0`) is revision 2.
 
 The microphone is a Knowles SPU0410LR5H-QB-7 (analog output, on P0.05); its
 datasheet could not be downloaded.
