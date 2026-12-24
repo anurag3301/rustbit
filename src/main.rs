@@ -1,14 +1,23 @@
 #![no_std]
 #![no_main]
 
+mod display;
+
 use defmt_rtt as _;
 use panic_probe as _;
 
 use cortex_m_rt::entry;
-use embedded_hal::{delay::DelayNs, digital::OutputPin};
-use nrf52833_hal::{self as hal, gpio::Level, pac};
+use embedded_hal::delay::DelayNs;
+use nrf52833_hal::{
+    self as hal,
+    gpio::Level,
+    pac::{self, interrupt},
+};
 
-/// Sweeps each LED row in turn: on from left to right, then off again.
+use display::SharedDisplay;
+
+static DISPLAY: SharedDisplay<pac::TIMER1> = SharedDisplay::new();
+
 #[entry]
 fn main() -> ! {
     let p = pac::Peripherals::take().unwrap();
@@ -17,16 +26,15 @@ fn main() -> ! {
     let port1 = hal::gpio::p1::Parts::new(p.P1);
     let mut timer = hal::Timer::new(p.TIMER0);
 
-    // The LED matrix lights where a row is high and a column is low.
-    // Rows start low and columns high, so every LED is off.
-    let mut rows = [
+    // all led starts off
+    let rows = [
         port0.p0_21.into_push_pull_output(Level::Low).degrade(),
         port0.p0_22.into_push_pull_output(Level::Low).degrade(),
         port0.p0_15.into_push_pull_output(Level::Low).degrade(),
         port0.p0_24.into_push_pull_output(Level::Low).degrade(),
         port0.p0_19.into_push_pull_output(Level::Low).degrade(),
     ];
-    let mut cols = [
+    let cols = [
         port0.p0_28.into_push_pull_output(Level::High).degrade(),
         port0.p0_11.into_push_pull_output(Level::High).degrade(),
         port0.p0_31.into_push_pull_output(Level::High).degrade(),
@@ -34,20 +42,22 @@ fn main() -> ! {
         port0.p0_30.into_push_pull_output(Level::High).degrade(),
     ];
 
-    loop {
-        for row in &mut rows {
-            row.set_high().unwrap();
+    DISPLAY.start(rows, cols, p.TIMER1);
 
-            for col in &mut cols {
-                col.set_low().unwrap();
-                timer.delay_ms(100);
-            }
-            for col in &mut cols {
-                col.set_high().unwrap();
-                timer.delay_ms(100);
-            }
-
-            row.set_low().unwrap();
-        }
+    for i in 0..5 {
+        DISPLAY.set_led(i, i, true);
+        DISPLAY.set_led(i, 4 - i, true);
     }
+
+    loop {
+        DISPLAY.set_led(0, 2, true);
+        timer.delay_ms(500);
+        DISPLAY.set_led(0, 2, false);
+        timer.delay_ms(500);
+    }
+}
+
+#[interrupt]
+fn TIMER1() {
+    DISPLAY.on_interrupt();
 }
