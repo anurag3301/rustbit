@@ -5,17 +5,14 @@ use defmt_rtt as _;
 use panic_probe as _;
 
 use cortex_m_rt::entry;
-use embedded_hal::{
-    delay::DelayNs,
-    digital::{InputPin, OutputPin},
-};
+use embedded_hal::{delay::DelayNs, digital::OutputPin};
 use nrf52833_hal::{self as hal, gpio::Level, pac};
 
-/// Blinks the top-left LED; hold button A to blink faster.
+/// Sweeps each LED row in turn: on from left to right, then off again.
 #[entry]
 fn main() -> ! {
     let p = pac::Peripherals::take().unwrap();
-    let clocks = hal::Clocks::new(p.CLOCK).enable_ext_hfosc();
+    let _clocks = hal::Clocks::new(p.CLOCK).enable_ext_hfosc();
     let port0 = hal::gpio::p0::Parts::new(p.P0);
     let port1 = hal::gpio::p1::Parts::new(p.P1);
     let mut timer = hal::Timer::new(p.TIMER0);
@@ -38,23 +35,19 @@ fn main() -> ! {
     ];
 
     loop {
-        for i in 0..5 {
-            for j in 0..5 {
-                if(i==j){
-                    rows[j].set_high().unwrap();
-                }
-                else{
-                    rows[j].set_low().unwrap();
-                }
-            }
-            for j in 0..5 {
-                cols[j].set_low().unwrap();
+        for row in &mut rows {
+            row.set_high().unwrap();
+
+            for col in &mut cols {
+                col.set_low().unwrap();
                 timer.delay_ms(100);
             }
-            for j in 0..5 {
-                cols[j].set_high().unwrap();
+            for col in &mut cols {
+                col.set_high().unwrap();
                 timer.delay_ms(100);
             }
+
+            row.set_low().unwrap();
         }
     }
 }
