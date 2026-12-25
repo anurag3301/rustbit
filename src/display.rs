@@ -283,7 +283,7 @@ impl Patterns {
 }
 
 // Turns a drawing into a bitmap at compile time: `#` is lit, `.` is off.
-const fn bitmap(rows: [&[u8; 5]; 5]) -> Bitmap {
+pub const fn bitmap(rows: [&[u8; 5]; 5]) -> Bitmap {
     let mut leds = [[false; 5]; 5];
     let mut row = 0;
     while row < 5 {
