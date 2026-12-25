@@ -27,7 +27,7 @@ revision 1, `41414230` (`AAB0`) is revision 2.
 The microphone is a Knowles SPU0410LR5H-QB-7 (analog output, on P0.05); its
 datasheet could not be downloaded.
 
-HAL and register API docs, offline: `cargo doc --open -p nrf52833-hal`
+HAL and register API docs, offline (from `firmware/`): `cargo doc --open -p nrf52833-hal`
 
 ## Pins
 
