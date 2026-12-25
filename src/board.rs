@@ -1,8 +1,6 @@
 
 use nrf52833_hal::{
-    self as hal,
-    pac,
-    gpio::Level,
+    self as hal, gpio::{Floating, Input, Level, Pin, PullDown, PullUp}, pac,
 };
 
 use crate::display::LedPin;
@@ -13,6 +11,8 @@ pub struct Board{
     pub timer0: pac::TIMER0,
     pub timer1: pac::TIMER1,
     pub clock: pac::CLOCK,
+    pub button_a: Pin<Input<Floating>>,
+    pub button_b: Pin<Input<Floating>>,
 }
 
 impl Board{
@@ -40,7 +40,9 @@ impl Board{
             led_cols: cols, 
             timer0: p.TIMER0,
             timer1: p.TIMER1,
-            clock: p.CLOCK
+            clock: p.CLOCK,
+            button_a: port0.p0_14.into_floating_input().degrade(),
+            button_b: port0.p0_23.into_floating_input().degrade(),
         }
     }
 }
