@@ -14,7 +14,7 @@ use nrf52833_hal::{
     pac::{self, interrupt},
 };
 
-use display::SharedDisplay;
+use display::{Patterns, SharedDisplay};
 
 static DISPLAY: SharedDisplay<pac::TIMER1> = SharedDisplay::new();
 
@@ -44,15 +44,11 @@ fn main() -> ! {
 
     DISPLAY.start(rows, cols, p.TIMER1);
 
-    for i in 0..5 {
-        DISPLAY.set_led(i, i, true);
-        DISPLAY.set_led(i, 4 - i, true);
-    }
 
     loop {
-        DISPLAY.set_led(0, 2, true);
+        DISPLAY.show_bitmap(Patterns::SMILE);
         timer.delay_ms(500);
-        DISPLAY.set_led(0, 2, false);
+        DISPLAY.show_bitmap(Patterns::SAD);
         timer.delay_ms(500);
     }
 }
