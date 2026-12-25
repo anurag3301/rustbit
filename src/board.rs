@@ -13,6 +13,7 @@ pub struct Board{
     pub clock: pac::CLOCK,
     pub button_a: Pin<Input<Floating>>,
     pub button_b: Pin<Input<Floating>>,
+    pub gpiote: pac::GPIOTE
 }
 
 impl Board{
@@ -43,6 +44,7 @@ impl Board{
             clock: p.CLOCK,
             button_a: port0.p0_14.into_floating_input().degrade(),
             button_b: port0.p0_23.into_floating_input().degrade(),
+            gpiote: p.GPIOTE
         }
     }
 }

@@ -64,7 +64,6 @@ impl<T: Instance> SharedDisplay<T> {
         };
         free(|cs| self.inner.borrow(cs).replace(Some(display)));
 
-        unsafe { pac::NVIC::unmask(T::INTERRUPT) };
     }
 
     pub fn set_led(&self, row: usize, col: usize, on: bool) {
