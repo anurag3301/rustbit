@@ -11,12 +11,15 @@ use nrf52833_hal::{
 
 pub type LedPin = Pin<Output<PushPull>>;
 
+/// One image, as `[row][col]`; `true` is lit.
+pub type Bitmap = [[bool; 5]; 5];
+
 const ROW_TIME_US: u32 = 2_000;
 
 struct Display<T> {
     rows: [LedPin; 5],
     cols: [LedPin; 5],
-    leds: [[bool; 5]; 5],
+    leds: Bitmap,
     current_row: usize,
     timer: Timer<T, Periodic>,
 }
@@ -68,6 +71,10 @@ impl<T: Instance> SharedDisplay<T> {
         self.with(|display| display.leds[row][col] = on);
     }
 
+    pub fn show_bitmap(&self, bitmap: Bitmap) {
+        self.with(|display| display.leds = bitmap);
+    }
+
     pub fn on_interrupt(&self) {
         self.with(|display| {
             display.timer.reset_event();
@@ -82,4 +89,214 @@ impl<T: Instance> SharedDisplay<T> {
             }
         });
     }
+}
+
+// Ready-made images
+pub struct Patterns;
+
+#[allow(dead_code)] // Not every program uses every icon.
+#[rustfmt::skip]
+impl Patterns {
+    pub const HEART: Bitmap = bitmap([
+        b".#.#.",
+        b"#####",
+        b"#####",
+        b".###.",
+        b"..#..",
+    ]);
+
+    pub const SMALL_HEART: Bitmap = bitmap([
+        b".....",
+        b".#.#.",
+        b".###.",
+        b"..#..",
+        b".....",
+    ]);
+
+    pub const SMILE: Bitmap = bitmap([
+        b".....",
+        b".#.#.",
+        b".....",
+        b"#...#",
+        b".###.",
+    ]);
+
+    pub const SAD: Bitmap = bitmap([
+        b".....",
+        b".#.#.",
+        b".....",
+        b".###.",
+        b"#...#",
+    ]);
+
+    pub const SURPRISED: Bitmap = bitmap([
+        b".#.#.",
+        b".....",
+        b"..#..",
+        b".#.#.",
+        b"..#..",
+    ]);
+
+    pub const ASLEEP: Bitmap = bitmap([
+        b".....",
+        b"##.##",
+        b".....",
+        b".###.",
+        b".....",
+    ]);
+
+    pub const CHECK: Bitmap = bitmap([
+        b".....",
+        b"....#",
+        b"...#.",
+        b"#.#..",
+        b".#...",
+    ]);
+
+    pub const CROSS: Bitmap = bitmap([
+        b"#...#",
+        b".#.#.",
+        b"..#..",
+        b".#.#.",
+        b"#...#",
+    ]);
+
+    pub const ARROW_UP: Bitmap = bitmap([
+        b"..#..",
+        b".###.",
+        b"#.#.#",
+        b"..#..",
+        b"..#..",
+    ]);
+
+    pub const ARROW_DOWN: Bitmap = bitmap([
+        b"..#..",
+        b"..#..",
+        b"#.#.#",
+        b".###.",
+        b"..#..",
+    ]);
+
+    pub const ARROW_LEFT: Bitmap = bitmap([
+        b"..#..",
+        b".#...",
+        b"#####",
+        b".#...",
+        b"..#..",
+    ]);
+
+    pub const ARROW_RIGHT: Bitmap = bitmap([
+        b"..#..",
+        b"...#.",
+        b"#####",
+        b"...#.",
+        b"..#..",
+    ]);
+
+    pub const DIAMOND: Bitmap = bitmap([
+        b"..#..",
+        b".#.#.",
+        b"#...#",
+        b".#.#.",
+        b"..#..",
+    ]);
+
+    pub const SQUARE: Bitmap = bitmap([
+        b"#####",
+        b"#...#",
+        b"#...#",
+        b"#...#",
+        b"#####",
+    ]);
+
+    pub const CHESSBOARD: Bitmap = bitmap([
+        b"#.#.#",
+        b".#.#.",
+        b"#.#.#",
+        b".#.#.",
+        b"#.#.#",
+    ]);
+
+    pub const MUSIC_NOTE: Bitmap = bitmap([
+        b"..#..",
+        b"..##.",
+        b"..#.#",
+        b"###..",
+        b"###..",
+    ]);
+
+    pub const HOUSE: Bitmap = bitmap([
+        b"..#..",
+        b".###.",
+        b"#####",
+        b".###.",
+        b".#.#.",
+    ]);
+
+    pub const SKULL: Bitmap = bitmap([
+        b".###.",
+        b"#.#.#",
+        b"#####",
+        b".###.",
+        b".###.",
+    ]);
+
+    pub const GHOST: Bitmap = bitmap([
+        b".###.",
+        b"#.#.#",
+        b"#####",
+        b"#####",
+        b"#.#.#",
+    ]);
+
+    pub const DUCK: Bitmap = bitmap([
+        b".##..",
+        b"###..",
+        b".####",
+        b".###.",
+        b".....",
+    ]);
+
+    pub const STICK_FIGURE: Bitmap = bitmap([
+        b"..#..",
+        b"#####",
+        b"..#..",
+        b".#.#.",
+        b"#...#",
+    ]);
+
+    pub const BLANK: Bitmap = bitmap([
+        b".....",
+        b".....",
+        b".....",
+        b".....",
+        b".....",
+    ]);
+
+    pub const FULL: Bitmap = bitmap([
+        b"#####",
+        b"#####",
+        b"#####",
+        b"#####",
+        b"#####",
+    ]);
+}
+
+// Turns a drawing into a bitmap at compile time: `#` is lit, `.` is off.
+const fn bitmap(rows: [&[u8; 5]; 5]) -> Bitmap {
+    let mut leds = [[false; 5]; 5];
+    let mut row = 0;
+    while row < 5 {
+        let mut col = 0;
+        while col < 5 {
+            leds[row][col] = match rows[row][col] {
+                b'#' => true,
+                b'.' => false,
+                _ => panic!("use only '#' and '.'"),
+            };
+            col += 1;
+        }
+        row += 1;
+    }
+    leds
 }
